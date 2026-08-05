@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { VOCAB } from '../data/vocab.js'
 import { isCorrectGuess, normalize } from '../utils/normalize.js'
+import { CATEGORY_COLORS } from '../utils/categoryColors.js'
 import Card from './Card.jsx'
 import ScoreBar from './ScoreBar.jsx'
 
@@ -44,6 +45,9 @@ export default function Game({ mode, onRestart }) {
 
   const prompt = direction === 'es2en' ? item.es : item.en
   const answer = direction === 'es2en' ? item.en : item.es
+  const promptLang = direction === 'es2en' ? 'es-ES' : 'en-US'
+  const answerLang = direction === 'es2en' ? 'en-US' : 'es-ES'
+  const accentColor = CATEGORY_COLORS[item.category]
 
   function handleSubmit() {
     if (phase !== 'guessing') return
@@ -91,6 +95,7 @@ export default function Game({ mode, onRestart }) {
       <ScoreBar score={score} onReset={handleReset} />
       <Card
         prompt={prompt}
+        promptLang={promptLang}
         phase={phase}
         input={input}
         onInputChange={setInput}
@@ -99,7 +104,9 @@ export default function Game({ mode, onRestart }) {
         onNext={handleNext}
         revealPrompt={prompt}
         revealAnswer={answer}
+        answerLang={answerLang}
         isCorrect={isCorrect}
+        accentColor={accentColor}
       />
     </div>
   )

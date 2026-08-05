@@ -1,5 +1,10 @@
+import { isSpeechSupported, speak } from '../utils/speech.js'
+
+const speechSupported = isSpeechSupported()
+
 export default function Card({
   prompt,
+  promptLang,
   phase,
   input,
   onInputChange,
@@ -8,7 +13,9 @@ export default function Card({
   onNext,
   revealPrompt,
   revealAnswer,
+  answerLang,
   isCorrect,
+  accentColor,
 }) {
   function handleKeyDown(e) {
     if (e.key === 'Enter') {
@@ -18,8 +25,20 @@ export default function Card({
   }
 
   return (
-    <div className="card">
-      <div className="card-frame">[ CARD: {prompt} ]</div>
+    <div className="card" style={{ '--card-accent': accentColor }}>
+      <div className="card-frame" key={prompt}>
+        <span>{prompt}</span>
+        {speechSupported && (
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Hear this word"
+            onClick={() => speak(prompt, promptLang)}
+          >
+            🔊
+          </button>
+        )}
+      </div>
 
       {phase === 'guessing' && (
         <div className="card-controls">
@@ -32,8 +51,12 @@ export default function Card({
             onKeyDown={handleKeyDown}
           />
           <div className="card-buttons">
-            <button onClick={onSubmit}>Submit</button>
-            <button onClick={onFlip}>Flip</button>
+            <button className="btn btn-teal" onClick={onSubmit}>
+              Submit
+            </button>
+            <button className="btn btn-sun" onClick={onFlip}>
+              Flip
+            </button>
           </div>
         </div>
       )}
@@ -41,13 +64,38 @@ export default function Card({
       {phase === 'revealed' && (
         <div className="card-reveal">
           <p className={isCorrect ? 'result correct' : 'result incorrect'}>
-            {isCorrect ? '✓ Correct' : '✗ Incorrect'}
+            {isCorrect ? '✓ Correct!' : '✗ Not quite'}
           </p>
-          <p>
-            <strong>{revealPrompt}</strong> = <strong>{revealAnswer}</strong>
-          </p>
-          <button autoFocus onClick={onNext}>
-            Next card
+          <div className="reveal-pair">
+            <div className="reveal-word">
+              <span>{revealPrompt}</span>
+              {speechSupported && (
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Hear this word"
+                  onClick={() => speak(revealPrompt, promptLang)}
+                >
+                  🔊
+                </button>
+              )}
+            </div>
+            <div className="reveal-word">
+              <span>{revealAnswer}</span>
+              {speechSupported && (
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Hear this word"
+                  onClick={() => speak(revealAnswer, answerLang)}
+                >
+                  🔊
+                </button>
+              )}
+            </div>
+          </div>
+          <button className="btn btn-coral" autoFocus onClick={onNext}>
+            Next card →
           </button>
         </div>
       )}

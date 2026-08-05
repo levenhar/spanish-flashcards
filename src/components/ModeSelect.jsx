@@ -1,18 +1,21 @@
+const MODES = [
+  { id: 'A', emoji: '📖', label: 'Spanish → English', cls: 'btn-coral' },
+  { id: 'B', emoji: '✍️', label: 'English → Spanish', cls: 'btn-teal' },
+  { id: 'C', emoji: '🔀', label: 'Mixed', cls: 'btn-sky' },
+]
+
 export default function ModeSelect({ onSelect }) {
   return (
-    <div className="mode-select">
-      <h1>Spanish Flashcards</h1>
-      <p>Pick a mode to start:</p>
+    <div className="panel mode-select">
+      <h2>Pick a game mode</h2>
+      <p>How do you want to play?</p>
       <div className="mode-buttons">
-        <button onClick={() => onSelect('A')}>
-          Mode A — Spanish → English
-        </button>
-        <button onClick={() => onSelect('B')}>
-          Mode B — English → Spanish
-        </button>
-        <button onClick={() => onSelect('C')}>
-          Mode C — Mixed
-        </button>
+        {MODES.map((m) => (
+          <button key={m.id} className={`btn ${m.cls}`} onClick={() => onSelect(m.id)}>
+            <span className="mode-emoji">{m.emoji}</span>
+            {m.label}
+          </button>
+        ))}
       </div>
     </div>
   )
